@@ -258,7 +258,7 @@ const addPinButton = document.getElementById("addPinButton");
 const loopCheckbox = document.getElementById("loopCheckbox");
 const routePrefEl = document.getElementById("routePref");
 const MAX_PINS = 10;
-const SNAP_RADIUS = 300; // metres
+const SNAP_RADIUS = 300; 
 let pins = [];            
 let adding = false;       
 let planLine = null;
@@ -269,12 +269,9 @@ let planProfile = "";
 let planRequestId = 0;
 let planPoints = [];      
 const ROUTE_SERVERS = [
-    { name: "footpaths and roads",
-      url: "https://routing.openstreetmap.de/routed-foot/route/v1/driving/" },
-    { name: "bike-friendly roads",
-      url: "https://routing.openstreetmap.de/routed-bike/route/v1/driving/" },
-    { name: "all roads",
-      url: "https://routing.openstreetmap.de/routed-car/route/v1/driving/" }
+  { name: "all roads", url: "https://router.project-osrm.org/route/v1/driving/" },
+  { name: "footpaths and roads", url: "https://router.project-osrm.org/route/v1/foot/" },
+  { name: "bike-friendly roads", url: "https://router.project-osrm.org/route/v1/bike/" },
 ];
 function pinIcon(index, total) {
     const type =
@@ -889,7 +886,7 @@ function removeMe() {
 function updateLiveButton() {
     const tracking = trackState !== "idle";
     liveButton.textContent = tracking
-        ? (followMe ? "🧭 Following" : "🧭 Follow me")
+        ? (followMe ? "🧭 Following" : "🧭 Follow")
         : (watchId !== null ? "📡 Live: on" : "📡 Live location");
     liveButton.classList.toggle("mode-active",
         tracking ? followMe : watchId !== null);
@@ -1640,4 +1637,27 @@ if (getSession()) {
     showApp();
 } else {
     showAuthView("loginView");
+}
+// UPDATE PACE - ilagay mo to sa loob ng function na nag-a-update ng Distance at Time
+function updatePace(distanceKm, elapsedSeconds) {
+  const paceEl = document.getElementById('pace');
+  const avgPaceEl = document.getElementById('avgPace');
+
+  // Kung wala pang distance, huwag mag-compute
+  if (!distanceKm || distanceKm < 0.01) {
+    if (paceEl) paceEl.textContent = '--:--';
+    if (avgPaceEl) avgPaceEl.textContent = '--:--';
+    return;
+  }
+
+  const totalMinutes = elapsedSeconds / 60;
+  const paceMinPerKm = totalMinutes / distanceKm;
+
+  const mins = Math.floor(paceMinPerKm);
+  const secs = Math.floor((paceMinPerKm - mins) * 60);
+
+  const paceText = mins + ':' + String(secs).padStart(2, '0');
+
+  if (paceEl) paceEl.textContent = paceText;
+  if (avgPaceEl) avgPaceEl.textContent = paceText;
 }

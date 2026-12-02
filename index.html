@@ -4,226 +4,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JogSafe | Jogging Route Finder</title>
-
-    <link rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header>
         <div class="brand">
             <span class="logo">JS</span>
             <div>
                 <h1>JogSafe</h1>
-                <p>Jogging Route Condition & Weather Finder</p>
+                <p>Jogging route conditions and weather</p>
             </div>
         </div>
-
-        <nav class="site-nav" aria-label="Pages">
-            <a href="index.html" class="current" aria-current="page">📍 Planner</a>
+        <nav class="site-nav">
+            <a href="index.html" class="current">📍 Planner</a>
             <a href="weather.html">⛅ Weather</a>
             <a href="report.html">⚠️ Report</a>
         </nav>
-
         <div class="header-actions">
             <button id="themeButton" type="button" class="secondary">🌙 Dark</button>
-
-            <div id="userBar" class="user-bar hidden">
+        <div id="userBar" class="user-bar hidden">
                 <span id="welcomeText"></span>
                 <button id="logoutButton" type="button">Log out</button>
             </div>
         </div>
     </header>
-
-    <!-- ============ AUTH SCREENS ============ -->
     <div id="authView" class="auth-wrap">
-
-        <!-- LOG IN -->
         <section id="loginView" class="auth-card hidden">
             <h2>Log in</h2>
-
             <form id="loginForm" novalidate>
                 <label for="loginEmail">Email</label>
                 <input type="email" id="loginEmail" autocomplete="email"
                     placeholder="yourname@gmail.com" required>
-
                 <label for="loginPassword">Password</label>
                 <input type="password" id="loginPassword"
                     autocomplete="current-password" required>
-
                 <button type="submit">Log in</button>
             </form>
-
-            <p id="loginMessage" class="form-message" role="status"></p>
-
+            <p id="loginMessage" class="form-message"></p>
             <p class="switch">
-                No account yet?
-                <a href="#" data-view="signupView">Sign up</a>
+                No account yet? <a href="#" data-view="signupView">Sign up</a>
             </p>
         </section>
-
-        <!-- SIGN UP -->
         <section id="signupView" class="auth-card hidden">
             <h2>Create an account</h2>
-
             <form id="signupForm" novalidate>
                 <label for="fullName">Full name</label>
-                <input type="text" id="fullName" autocomplete="name"
-                    maxlength="60" required>
-
+                <input type="text" id="fullName" autocomplete="name" maxlength="60" required>
                 <label for="nickname">Nickname</label>
-                <input type="text" id="nickname" autocomplete="nickname"
-                    maxlength="20" required>
-
+                <input type="text" id="nickname" autocomplete="nickname" maxlength="20" required>
                 <label for="signupEmail">Gmail</label>
                 <input type="email" id="signupEmail" autocomplete="email"
                     placeholder="yourname@gmail.com" required>
-
-                <label for="newPassword">New password</label>
-                <input type="password" id="newPassword"
-                    autocomplete="new-password" required>
-
+                <label for="newPassword">Password</label>
+                <input type="password" id="newPassword" autocomplete="new-password" required>
                 <label for="confirmPassword">Confirm password</label>
-                <input type="password" id="confirmPassword"
-                    autocomplete="new-password" required>
-
-                <p class="small">Password must be at least 8 characters.</p>
-
+                <input type="password" id="confirmPassword" autocomplete="new-password" required>
+                <p class="small">Use at least 8 characters.</p>
                 <button type="submit">Sign up</button>
             </form>
-
-            <p id="signupMessage" class="form-message" role="status"></p>
-
+            <p id="signupMessage" class="form-message"></p>
             <p class="switch">
-                Already have an account?
-                <a href="#" data-view="loginView">Log in</a>
+                Already have an account? <a href="#" data-view="loginView">Log in</a>
             </p>
         </section>
-
-        <!-- LOGGED OUT -->
         <section id="logoutView" class="auth-card hidden">
-            <h2>You have been logged out</h2>
-            <p>Thanks for using JogSafe. Stay safe on your next jog!</p>
+            <h2>You're logged out</h2>
+            <p>Thanks for using JogSafe. Stay safe out there!</p>
             <button type="button" data-view="loginView">Log in again</button>
-        </section>
-
+      </section>
     </div>
-
-    <!-- ============ MAIN APP ============ -->
     <main id="appView" class="hidden">
-
         <aside class="sidebar">
             <nav class="tabs">
                 <button class="tab active" data-tab="planTab" type="button">📍 Plan</button>
                 <button class="tab" data-tab="trackTab" type="button">🏃 Track</button>
             </nav>
-
             <div class="tab-panels">
-
-                <!-- PLAN -->
                 <section id="planTab" class="tab-panel active">
-                    <h3>Plan your own run</h3>
+                    <h3>Plan your run</h3>
                     <p class="small">
-                        Tap <strong>Add pins</strong> on the map, then click the map for
-                        each stop. Drag a pin to move it, or click it to remove it.
-                        The <strong>last pin is your destination</strong>.
+                        Hit <strong>Add pins</strong> on the map, then click to drop a pin
+                        for each stop. Drag a pin to move it, or click it to remove it.
+                        Your <strong>last pin is the destination</strong>.
                     </p>
-
                     <label class="check-row">
                         <input type="checkbox" id="loopCheckbox">
-                        Return to start (loop)
+                        Loop back to the start
                     </label>
-
-                    <label for="paceInput">Your pace (minutes per km)</label>
+                    <label for="paceInput">Your pace (min per km)</label>
                     <input type="number" id="paceInput" value="6" min="2" max="20" step="0.5">
-
                     <label for="routePref">Route type</label>
                     <select id="routePref">
                         <option value="easiest">Easiest (flattest)</option>
                         <option value="shortest">Shortest</option>
                     </select>
-
-                    <p id="plannerStatus" role="status">No pins placed yet.</p>
+                    <p id="plannerStatus">No pins placed yet.</p>
                     <div id="plannerResult"></div>
-
                     <p class="small">
                         <a href="weather.html" class="map-link">⛅ Check the weather for this route</a>
                     </p>
-
                     <h4>Save this route</h4>
-
                     <label for="routeName">Route name</label>
                     <input type="text" id="routeName" maxlength="40" placeholder="e.g. Morning jog">
-
                     <button id="saveRouteButton" type="button" class="full">💾 Save route</button>
-                    <p id="saveStatus" role="status" class="small"></p>
-
+                    <p id="saveStatus" class="small"></p>
                     <h4>Saved routes</h4>
                     <div id="savedList"></div>
-                </section>
-
-                <!-- TRACK (live GPS, like Strava / Google Maps) -->
+                </section>       
                 <section id="trackTab" class="tab-panel">
                     <h3>Track my jog</h3>
                     <p class="small">
-                        Follows your device's GPS live on the map. Allow location
-                        access when your browser asks.
+                        Follows your GPS live on the map. Your browser will ask for
+                        location access, so tap allow.
                     </p>
-
                     <label for="guideMode">Where to?</label>
                     <select id="guideMode">
                         <option value="none">Free run (no destination)</option>
-                        <option value="destination">Go to my last pin (route from where I am)</option>
+                        <option value="destination">Go to my last pin</option>
                         <option value="planned">Follow my planned route</option>
                     </select>
-
                     <label class="check-row">
                         <input type="checkbox" id="voiceCheckbox">
                         🔊 Voice update every km
                     </label>
-
                     <div class="track-buttons">
                         <button id="trackStartButton" type="button" class="start">▶ Start run</button>
                         <button id="trackPauseButton" type="button" class="secondary hidden">⏸ Pause</button>
                         <button id="trackFinishButton" type="button" class="stop hidden">⏹ Finish</button>
                     </div>
-
-                    <p id="trackStatus" role="status" class="small">
-                        Ready. Press Start to begin tracking.
-                    </p>
-
-                    <div id="guideInfo" class="verdict good hidden" role="status"></div>
-
+                    <p id="trackStatus" class="small">Ready when you are. Press Start.</p>
+                    <div id="guideInfo" class="verdict good hidden"></div>
+                    <div class="speedo">
+                        <svg viewBox="0 0 200 112" role="img" aria-label="Speed dial">
+                            <path class="gauge-arc" d="M 22 100 A 78 78 0 0 1 39.4 50.9" stroke="#2e9e6b"/>
+                            <path class="gauge-arc" d="M 39.4 50.9 A 78 78 0 0 1 68.3 28.7" stroke="#e8a317"/>
+                            <path class="gauge-arc" d="M 68.3 28.7 A 78 78 0 0 1 178 100" stroke="#d94b3d"/>
+                            <text class="gauge-label" x="8" y="108">0</text>
+                            <text class="gauge-label" x="54" y="20">10</text>
+                            <text class="gauge-label" x="146" y="20">20</text>
+                            <text class="gauge-label" x="192" y="108">30</text>
+                            <line id="speedNeedle" class="gauge-needle" x1="100" y1="100" x2="100" y2="34"
+                                transform="rotate(-90 100 100)"/>
+                            <circle class="gauge-hub" cx="100" cy="100" r="6"/>
+                        </svg>
+                        <div class="speed-readout"><b data-stat="speed">0.0</b> <span>km/h</span></div>
+                        <div id="speedMode" class="speed-mode">standing still</div>
+                    </div>
                     <div class="stat-grid">
                         <div class="stat big"><span>Time</span><b data-stat="time">00:00</b></div>
                         <div class="stat big"><span>Distance (km)</span><b data-stat="distance">0.00</b></div>
                         <div class="stat"><span>Pace (min/km)</span><b data-stat="pace">--:--</b></div>
                         <div class="stat"><span>Avg pace</span><b data-stat="avgpace">--:--</b></div>
+                        <div class="stat"><span>Avg speed (km/h)</span><b data-stat="avgspeed">0.0</b></div>
+                        <div class="stat"><span>Top speed (km/h)</span><b data-stat="maxspeed">0.0</b></div>
                         <div class="stat"><span>Climb (m)</span><b data-stat="climb">0</b></div>
                         <div class="stat"><span>To go (km)</span><b data-stat="remaining">--</b></div>
+                        <div class="stat wide" id="gpsTile" data-level=""><span>GPS signal</span><b data-stat="gps">--</b></div>
                     </div>
-
                     <div id="runSummary" class="plan-result hidden"></div>
-
                     <h4>📊 Training log</h4>
                     <div id="trainingLog"></div>
-
                     <h4>My runs</h4>
                     <div id="runList"></div>
                 </section>
-
             </div>
         </aside>
-
         <section class="map-wrap">
             <div id="map"></div>
-
             <div class="map-toolbar" id="mapToolbar">
                 <select id="mapStyle" aria-label="Map style">
                     <option value="standard">🗺 Standard</option>
-                    <option value="satellite">🛰 Satellite (realistic)</option>
+                    <option value="satellite">🛰 Satellite</option>
                     <option value="hybrid">🛰 Satellite + labels</option>
                     <option value="terrain">⛰ Terrain</option>
                     <option value="light">☀️ Light</option>
@@ -235,20 +187,16 @@
                 <button id="myLocationButton" type="button" class="secondary">🎯 Pin my location</button>
                 <button id="clearPlanButton" type="button" class="secondary">🗑 Clear</button>
             </div>
-
-            <!-- Floating numbers while running -->
-            <div id="trackHud" class="track-hud hidden" aria-live="off">
+            <div id="trackHud" class="track-hud hidden">
                 <div><b data-stat="time">00:00</b><span>Time</span></div>
                 <div><b data-stat="distance">0.00</b><span>km</span></div>
+                <div><b data-stat="speed">0.0</b><span>km/h</span></div>
                 <div><b data-stat="pace">--:--</b><span>min/km</span></div>
                 <div id="hudLeft" class="hidden"><b data-stat="remaining">--</b><span>km left</span></div>
             </div>
         </section>
-
     </main>
-
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
-
 </body>
 </html>

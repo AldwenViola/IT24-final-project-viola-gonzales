@@ -1,4 +1,4 @@
-# troy: Jogging Route Condition and Weather Finder
+# JogSafe: Jogging Route Condition and Weather Finder
 
 Route planning, live run tracking, weather and hazard maps, and road issue reports for joggers, all in the browser.
 

@@ -1432,9 +1432,14 @@ async function runForecast() {
 }
 forecastButton.addEventListener("click", runForecast);
 async function getCurrentWeather(lat, lon, apiKey) {
+    if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lon)) ||
+        Number(lat) < -90 || Number(lat) > 90 ||
+        Number(lon) < -180 || Number(lon) > 180) {
+        throw new Error("The selected location has invalid coordinates.");
+    }
     const url = new URL("https://api.openweathermap.org/data/2.5/weather");
-    url.searchParams.set("lat", lat);
-    url.searchParams.set("lon", lon);
+    url.searchParams.set("lat", String(lat));
+    url.searchParams.set("lon", String(lon));
     url.searchParams.set("units", "metric");
     url.searchParams.set("appid", apiKey);
     const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
@@ -1443,47 +1448,66 @@ async function getCurrentWeather(lat, lon, apiKey) {
         error.status = response.status;
         throw error;
     }
-    return await response.json();
+    const data = await response.json();
+    if (!data || !data.main || !Array.isArray(data.weather)) {
+        throw new Error("OpenWeather returned an unexpected response.");
+    }
+    return data;
 }
-$("weatherButton").addEventListener("click", async () => {
+const openWeatherButton = $("weatherButton");
+openWeatherButton.addEventListener("click", async () => {
     const apiKey = $("apiKey").value.trim();
     if (!apiKey) {
         weatherStatusEl.textContent = "Enter your OpenWeather API key first.";
+        $("apiKey").focus();
         return;
     }
-    weatherStatusEl.textContent = "Loading current weather...";
+    openWeatherButton.disabled = true;
+    weatherStatusEl.textContent = "Loading current weather from OpenWeather...";
     weatherResultEl.replaceChildren();
     try {
         const place = await resolvePlace();
         const data = await getCurrentWeather(place.lat, place.lng, apiKey);
-        const temp = data.main?.temp;
-        const tempText = temp !== undefined ? Number(temp).toFixed(1) : "N/A";
+        const temp = Number(data.main.temp);
+        const humidity = Number(data.main.humidity);
+        const wind = Number(data.wind?.speed);
         const box = document.createElement("div");
         const heading = document.createElement("h4");
-        heading.textContent = `Weather: ${place.name}`;
+        heading.textContent = `Current weather: ${place.name}`;
         box.append(
             heading,
-            line(`Temperature: ${tempText} °C`),
-            line(`Condition: ${data.weather?.[0]?.description ?? "Unavailable"}`),
-            line(`Humidity: ${data.main?.humidity ?? "N/A"}%`),
-            line(`Wind speed: ${data.wind?.speed ?? "N/A"} m/s`)
+            line(`Temperature: ${Number.isFinite(temp) ? temp.toFixed(1) : "N/A"} °C`),
+            line(`Condition: ${data.weather[0]?.description ?? "Unavailable"}`),
+            line(`Humidity: ${Number.isFinite(humidity) ? `${humidity}%` : "N/A"}`),
+            line(`Wind speed: ${Number.isFinite(wind) ? `${wind} m/s` : "N/A"}`),
+            line(`Updated: ${new Date().toLocaleString()}`, "small"),
+            line("Source: OpenWeather Current Weather API", "small")
         );
         weatherResultEl.append(box);
-        weatherStatusEl.textContent = "Weather data loaded.";
+        weatherStatusEl.textContent = "OpenWeather data loaded successfully.";
     } catch (error) {
         console.error(error);
         if (error.status === 401) {
             weatherStatusEl.textContent =
-                "Unauthorized: check your API key and activation.";
-        } else if (error.status === 429) {
-            weatherStatusEl.textContent = "Request limit reached. Please wait.";
-        } else if (error.status || error.name === "TimeoutError" ||
-                   error.name === "TypeError") {
+                "Unauthorized: check your API key and confirm that it is active.";
+        } else if (error.status === 404) {
             weatherStatusEl.textContent =
-                "Weather unavailable. Check your connection and API key.";
+                "OpenWeather could not find weather data for this location.";
+        } else if (error.status === 429) {
+            weatherStatusEl.textContent =
+                "OpenWeather request limit reached. Please wait and try again.";
+        } else if (error.name === "TimeoutError") {
+            weatherStatusEl.textContent =
+                "OpenWeather took too long to respond. Please try again.";
+        } else if (error.name === "TypeError") {
+            weatherStatusEl.textContent =
+                "Could not connect to OpenWeather. Check your internet connection.";
         } else {
-            weatherStatusEl.textContent = error.message;
+            weatherStatusEl.textContent = error.message ||
+                "Could not load current weather.";
         }
+    } finally {
+        openWeatherButton.disabled = false;
     }
 });
 updatePlaceUI();

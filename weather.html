@@ -102,11 +102,12 @@
                     </div>
                 </details>
                 <details class="current-weather">
-                    <summary>Current weather (OpenWeather key)</summary>
+                    <summary>Current weather (OpenWeather API)</summary>
                     <label for="apiKey">OpenWeather API Key</label>
-                    <input type="password" id="apiKey" placeholder="Enter your API key">
+                    <input type="password" id="apiKey" placeholder="Enter your API key" autocomplete="off" spellcheck="false" aria-describedby="apiKeyNote">
+                    <p id="apiKeyNote" class="small">Your key is used for this request only and is not saved by JogSafe. OpenWeather current conditions are separate from the Open-Meteo forecast layers.</p>
                     <button id="weatherButton" type="button" class="full">Check weather</button>
-                    <p id="weatherStatus" role="status" class="small">Uses the place chosen above.</p>
+                    <p id="weatherStatus" role="status" aria-live="polite" class="small">Uses the place chosen above. Requires an active OpenWeather API key.</p>
                     <div id="weatherResult"></div>
                 </details>
             </div>

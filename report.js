@@ -1,4 +1,4 @@
-const REPORTS_KEY = "jogsafe_reports"; 
+const REPORTS_KEY = "jogsafe_reports";
 const MAX_REPORTS = 100;
 const reportFormEl = $("reportForm");
 const reportStatusEl = $("reportStatus");

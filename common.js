@@ -1,5 +1,5 @@
 const THEME_KEY = "jogsafe_theme";
-const SESSION_KEY = "jogsafe_session";
+const SESSION_KEY= "jogsafe_session";
 const $ = id => document.getElementById(id);
 const themeButton = $("themeButton");
 function applyTheme(theme) {

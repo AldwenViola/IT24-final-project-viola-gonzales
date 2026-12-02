@@ -4,14 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JogSafe | Weather Map</title>
-
     <link rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header>
         <div class="brand">
             <span class="logo">JS</span>
@@ -20,35 +17,28 @@
                 <p>Jogging Route Condition & Weather Finder</p>
             </div>
         </div>
-
         <nav class="site-nav" aria-label="Pages">
             <a href="index.html">📍 Planner</a>
             <a href="weather.html" class="current" aria-current="page">⛅ Weather</a>
             <a href="report.html">⚠️ Report</a>
         </nav>
-
         <div class="header-actions">
             <button id="themeButton" type="button" class="secondary">🌙 Dark</button>
-
             <div id="userBar" class="user-bar">
                 <span id="welcomeText"></span>
                 <button id="logoutButton" type="button">Log out</button>
             </div>
         </div>
     </header>
-
     <main class="wx-layout">
-
         <aside class="sidebar">
             <div class="tab-panels">
-
                 <h3>Weather &amp; hazards map</h3>
                 <p class="small">
                     <strong>Tap anywhere on the map</strong> to check the weather
                     there, or choose a place below. Use the buttons on the map to
                     show rain radar, weather conditions and hazards.
                 </p>
-
                 <label for="placeMode">Place</label>
                 <select id="placeMode">
                     <option value="map">A spot I tap on the map</option>
@@ -56,28 +46,23 @@
                     <option value="planner">My planned destination (from Planner)</option>
                     <option value="search">Search for a place</option>
                 </select>
-
                 <form id="searchForm" class="search-row hidden">
                     <input type="text" id="searchInput" maxlength="60"
                         placeholder="e.g. Manolo Fortich" aria-label="Place name">
                     <button type="submit">Search</button>
                 </form>
-
                 <div id="searchResults" class="place-results"></div>
                 <p id="placeNote" class="small"></p>
-
                 <div class="row2">
                     <div>
                         <label for="runKm">Distance (km)</label>
                         <input type="number" id="runKm" value="3" min="0.5" max="42" step="0.5">
                     </div>
-
                     <div>
                         <label for="runPace">Pace (min per km)</label>
                         <input type="number" id="runPace" value="6" min="2" max="20" step="0.5">
                     </div>
                 </div>
-
                 <label for="forecastStart">I will start jogging</label>
                 <select id="forecastStart">
                     <option value="0">Now</option>
@@ -85,36 +70,28 @@
                     <option value="60">In 1 hour</option>
                     <option value="120">In 2 hours</option>
                 </select>
-
                 <button id="forecastButton" type="button" class="full">Check forecast</button>
-
                 <p id="forecastStatus" role="status" class="small">
                     Tap the map or choose a place, then check the forecast.
                 </p>
                 <div id="forecastResult"></div>
-
                 <h4>⚠️ Hazards in this map view</h4>
                 <p id="layerStatus" role="status" class="small"></p>
                 <div id="hazardSummary"></div>
-
                 <details class="current-weather">
                     <summary>How to use the map</summary>
-
                     <div class="legend">
                         <p><strong>Layers (top left)</strong></p>
                         <div>📡 Radar shows rain in the past 2 hours.</div>
                         <div>🌡️ Temp, 🌧️ Rain, 💨 Wind, ⏲️ Pressure and ☁️ Clouds are
                             forecasts. The color bar at the bottom left explains the colors.</div>
-
                         <p><strong>Time (bottom)</strong></p>
                         <div>Drag the slider, press ▶, or tap Now, +3h, +6h, +12h,
                             +24h or +48h to see the weather in the next hours and days.</div>
-
                         <p><strong>Markers</strong></p>
                         <div><span class="sw" style="background:#9fb3c0"></span>Normal conditions</div>
                         <div><span class="sw" style="background:#e0a21f"></span>Caution (⚠️)</div>
                         <div><span class="sw" style="background:#d33"></span>Danger (⚠️)</div>
-
                         <p class="small">
                             Everything on the map follows the time you choose, including
                             the hazards: thunderstorm, heavy rain or flooding risk,
@@ -124,26 +101,18 @@
                         </p>
                     </div>
                 </details>
-
                 <details class="current-weather">
                     <summary>Current weather (OpenWeather key)</summary>
-
                     <label for="apiKey">OpenWeather API Key</label>
                     <input type="password" id="apiKey" placeholder="Enter your API key">
-
                     <button id="weatherButton" type="button" class="full">Check weather</button>
-
                     <p id="weatherStatus" role="status" class="small">Uses the place chosen above.</p>
                     <div id="weatherResult"></div>
                 </details>
-
             </div>
         </aside>
-
         <section class="map-wrap">
             <div id="map"></div>
-
-            <!-- Weather layers (like OpenWeather's Weather Maps) -->
             <div class="layer-bar" id="layerBar" role="group" aria-label="Weather layers">
                 <button type="button" class="layer-btn" data-layer="radar">
                     <span class="li">📡</span><span>Radar</span></button>
@@ -158,7 +127,6 @@
                 <button type="button" class="layer-btn" data-layer="clouds">
                     <span class="li">☁️</span><span>Clouds</span></button>
             </div>
-
             <div class="map-toolbar" id="mapToolbar">
                 <select id="mapStyle" aria-label="Map style">
                     <option value="standard">🗺 Standard</option>
@@ -171,8 +139,6 @@
                 <button id="hazardButton" type="button">⚠️ Hazards: ON</button>
                 <button id="cleanButton" type="button" class="secondary">👁 Clean view</button>
             </div>
-
-            <!-- Color legend -->
             <div class="legend-bar" id="legendBar">
                 <div class="lg-head">
                     <strong id="lgTitle"></strong>
@@ -183,30 +149,23 @@
                 <div class="lg-grad" id="lgGrad"></div>
                 <div class="lg-ticks" id="lgTicks"></div>
             </div>
-
-            <!-- Time controls: now and the next hours / days -->
             <div class="timeline" id="timeline">
                 <button id="tlPlay" type="button" aria-label="Play">▶</button>
-
                 <div class="tl-main">
                     <div class="tl-chips" id="tlChips"></div>
                     <input type="range" id="tlSlider" min="0" max="0" value="0"
                         aria-label="Weather time">
                     <div class="tl-days" id="tlDays"></div>
                 </div>
-
                 <div class="tl-label">
                     <b id="tlTime">--</b>
                     <span id="tlDay"></span>
                 </div>
             </div>
         </section>
-
     </main>
-
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="common.js"></script>
     <script src="weather.js"></script>
-
 </body>
 </html>

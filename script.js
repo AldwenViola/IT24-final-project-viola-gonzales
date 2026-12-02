@@ -889,7 +889,7 @@ function removeMe() {
 function updateLiveButton() {
     const tracking = trackState !== "idle";
     liveButton.textContent = tracking
-        ? (followMe ? "🧭 Following" : "🧭 Follow me")
+        ? (followMe ? "🧭 Tracker: ON" : "🧭 Tracker: OFF")
         : (watchId !== null ? "📡 Live: on" : "📡 Live location");
     liveButton.classList.toggle("mode-active",
         tracking ? followMe : watchId !== null);

@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JogSafe | Report a Road Issue</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header>
         <div class="brand">
             <span class="logo">JS</span>
@@ -17,34 +15,27 @@
                 <p>Jogging Route Condition & Weather Finder</p>
             </div>
         </div>
-
         <nav class="site-nav" aria-label="Pages">
             <a href="index.html">📍 Planner</a>
             <a href="weather.html">⛅ Weather</a>
             <a href="report.html" class="current" aria-current="page">⚠️ Report</a>
         </nav>
-
         <div class="header-actions">
             <button id="themeButton" type="button" class="secondary">🌙 Dark</button>
-
             <div id="userBar" class="user-bar">
                 <span id="welcomeText"></span>
                 <button id="logoutButton" type="button">Log out</button>
             </div>
         </div>
     </header>
-
     <main class="page">
-
         <section class="page-card">
             <h2>⚠️ Report a road issue</h2>
             <p class="small">Help other joggers avoid problems on the road.</p>
-
             <form id="reportForm">
                 <label for="reportPlace">Street or landmark</label>
                 <input type="text" id="reportPlace" maxlength="60"
                     placeholder="e.g. Sayre Highway near the market" required>
-
                 <label for="issueType">Issue</label>
                 <select id="issueType" required>
                     <option value="">Choose an issue</option>
@@ -54,25 +45,19 @@
                     <option>Damaged sidewalk</option>
                     <option>Other</option>
                 </select>
-
                 <label for="reportDetails">Details</label>
                 <textarea id="reportDetails" rows="3" maxlength="180"
                     placeholder="Describe the observed issue"></textarea>
-
                 <label class="check-row">
                     <input type="checkbox" id="attachGps">
                     📍 Attach my GPS location to this report
                 </label>
-
                 <button type="submit" id="reportSubmit" class="full">Submit report</button>
             </form>
-
             <p id="reportStatus" role="status" class="small"></p>
         </section>
-
         <section class="page-card">
             <h3>Submitted reports</h3>
-
             <label for="filterIssue">Show</label>
             <select id="filterIssue">
                 <option value="">All issues</option>
@@ -82,15 +67,11 @@
                 <option>Damaged sidewalk</option>
                 <option>Other</option>
             </select>
-
             <div id="reportList"></div>
             <p class="small">Reports are saved in this browser (demo only, not sent to a server).</p>
         </section>
-
     </main>
-
     <script src="common.js"></script>
     <script src="report.js"></script>
-
 </body>
 </html>
